@@ -1,0 +1,687 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #071527;
+
+  --sela-navy: #122b4e;
+  --sela-orange: #f5a623;
+  --sela-blue: #2d4f7f;
+  --sela-light: #f2f2f2;
+  --sela-dark: #071527;
+  --sela-muted: #eef1f5;
+  --sela-border: rgba(18, 43, 78, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #f7f8fa;
+  color: var(--foreground);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--sela-orange);
+  color: var(--sela-dark);
+}
+
+/* ========================================
+   SELA Global Scrollbar
+   ======================================== */
+
+:root {
+  --sela-scrollbar-track: rgba(18, 43, 78, 0.045);
+  --sela-scrollbar-thumb: rgba(18, 43, 78, 0.42);
+  --sela-scrollbar-thumb-hover: rgba(18, 43, 78, 0.68);
+  --sela-scrollbar-thumb-active: #f5a623;
+}
+
+/* Prevent page width shifting when scrollbar appears */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sela-scrollbar-thumb) var(--sela-scrollbar-track);
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--sela-scrollbar-track);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(
+      180deg,
+      rgba(45, 79, 127, 0.9),
+      rgba(18, 43, 78, 0.92)
+    )
+    padding-box;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 2px 8px rgba(7, 21, 39, 0.12);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2d4f7f, #122b4e) padding-box;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #f5a623, #e89518) padding-box;
+}
+
+/* Remove the old arrow buttons */
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Remove the bottom-right scrollbar corner */
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Keep the existing utility class working */
+.sela-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sela-scrollbar-thumb) transparent;
+}
+
+.sela-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sela-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  box-shadow: 0 24px 70px rgba(7, 21, 39, 0.12);
+}
+
+.sela-dark-glass {
+  background: rgba(7, 21, 39, 0.74);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sela-grid-bg {
+  background-image:
+    linear-gradient(rgba(18, 43, 78, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 43, 78, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.sela-card-hover {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.sela-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 80px rgba(7, 21, 39, 0.16);
+  border-color: rgba(245, 166, 35, 0.38);
+}
+
+.sela-text-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--sela-navy),
+    var(--sela-blue),
+    var(--sela-orange)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Map */
+
+.leaflet-container {
+  width: 100%;
+  border-radius: 1.75rem;
+  background: #071527;
+}
+
+/* Smart map markers */
+
+.sela-map-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f5a623;
+  background: linear-gradient(180deg, #17345d 0%, #122b4e 100%);
+  box-shadow: 0 10px 24px rgba(7, 21, 39, 0.32);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.sela-map-marker:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 14px 30px rgba(7, 21, 39, 0.42);
+}
+
+/* Active unified marker */
+
+.sela-map-marker--active {
+  border-color: #ffffff;
+  box-shadow:
+    0 18px 44px rgba(245, 166, 35, 0.42),
+    0 0 0 7px rgba(245, 166, 35, 0.14);
+  transform: translateY(-2px) scale(1.14);
+}
+
+.sela-map-marker--active.sela-map-marker--printed {
+  background: linear-gradient(180deg, #f5a623 0%, #e89518 100%);
+  border-color: #ffffff;
+}
+
+.sela-map-marker--active.sela-map-marker--printed::before,
+.sela-map-marker--active.sela-map-marker--digital::before {
+  background: #122b4e;
+}
+
+/* Billboard pole */
+
+.sela-map-marker--landscape::before,
+.sela-map-marker--portrait::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 3px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #122b4e;
+}
+
+/* Landscape billboard */
+
+.sela-map-marker--landscape {
+  width: 34px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.sela-map-marker--landscape::after {
+  content: "";
+  width: 21px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.9) 42%,
+    rgba(255, 255, 255, 0.9) 58%,
+    transparent 58%,
+    transparent 100%
+  );
+}
+
+/* Portrait billboard */
+
+.sela-map-marker--portrait {
+  width: 20px;
+  height: 34px;
+  border-radius: 6px;
+}
+
+.sela-map-marker--portrait::after {
+  content: "";
+  width: 9px;
+  height: 22px;
+  border-radius: 2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.9) 42%,
+    rgba(255, 255, 255, 0.9) 58%,
+    transparent 58%,
+    transparent 100%
+  );
+}
+
+/* Digital screen */
+
+.sela-map-marker--digital {
+  border-color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 78% 22%,
+      rgba(245, 166, 35, 1) 0 2px,
+      transparent 2.8px
+    ),
+    linear-gradient(180deg, #071527 0%, #122b4e 52%, #2d4f7f 100%);
+  box-shadow:
+    0 10px 24px rgba(7, 21, 39, 0.34),
+    0 0 0 4px rgba(245, 166, 35, 0.12);
+}
+
+.sela-map-marker--digital.sela-map-marker--landscape::after {
+  width: 22px;
+  height: 10px;
+  border-color: rgba(255, 255, 255, 0.75);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+.sela-map-marker--digital.sela-map-marker--portrait::after {
+  width: 10px;
+  height: 23px;
+  border-color: rgba(255, 255, 255, 0.75);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+/* Printed */
+
+.sela-map-marker--printed {
+  border-color: #f5a623;
+}
+
+/* Ad truck marker - professional badge style */
+
+.sela-ad-truck-map-marker {
+  position: relative;
+  display: flex;
+  height: 50px;
+  width: 60px;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.sela-ad-truck-map-marker:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.sela-ad-truck-map-marker__badge {
+  position: relative;
+  display: flex;
+  height: 42px;
+  width: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background:
+    radial-gradient(
+      circle at 24% 18%,
+      rgba(255, 255, 255, 0.82) 0 6px,
+      transparent 7px
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(248, 250, 252, 0.94) 100%
+    );
+  box-shadow:
+    0 10px 22px rgba(7, 21, 39, 0.18),
+    0 0 0 4px rgba(245, 166, 35, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.sela-ad-truck-map-marker__badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  height: 8px;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #122b4e;
+  box-shadow: 0 3px 8px rgba(7, 21, 39, 0.16);
+}
+
+.sela-ad-truck-svg {
+  display: block;
+  width: 44px;
+  height: 30px;
+  overflow: visible;
+}
+
+/* Active ad truck */
+
+.sela-ad-truck-map-marker--active {
+  height: 58px;
+  width: 68px;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.sela-ad-truck-map-marker--active .sela-ad-truck-map-marker__badge {
+  height: 48px;
+  width: 62px;
+  border-color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 24% 18%,
+      rgba(245, 166, 35, 0.22) 0 7px,
+      transparent 8px
+    ),
+    linear-gradient(180deg, #122b4e 0%, #071527 100%);
+  box-shadow:
+    0 14px 30px rgba(7, 21, 39, 0.26),
+    0 0 0 5px rgba(245, 166, 35, 0.16);
+}
+
+.sela-ad-truck-map-marker--active .sela-ad-truck-map-marker__badge::after {
+  background: #f5a623;
+}
+
+.sela-ad-truck-map-marker--active .sela-ad-truck-svg {
+  width: 48px;
+  height: 33px;
+}
+
+/* Draft marker */
+
+.sela-map-marker-draft {
+  width: 38px;
+  height: 38px;
+  border-radius: 16px;
+  background: #f5a623;
+  border: 3px solid #122b4e;
+  box-shadow: 0 14px 35px rgba(245, 166, 35, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sela-map-marker-draft::after {
+  content: "+";
+  color: #071527;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Leaflet popup defaults */
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(7, 21, 39, 0.18);
+}
+
+.leaflet-popup-content {
+  margin: 14px;
+}
+
+.sela-leaflet-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 18px 45px rgba(7, 21, 39, 0.2);
+}
+
+.sela-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+
+.sela-leaflet-popup .leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+.sela-leaflet-popup .leaflet-popup-tip {
+  background: white;
+  box-shadow: none;
+}
+
+.sela-leaflet-popup .leaflet-popup-close-button {
+  display: none;
+}
+
+/* Public popup */
+
+.sela-public-popup .leaflet-popup-content-wrapper {
+  border-radius: 20px;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 16px 42px rgba(7, 21, 39, 0.18);
+}
+
+.sela-public-popup .leaflet-popup-content {
+  margin: 0;
+  width: 470px !important;
+}
+
+.sela-public-popup .leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+.sela-public-popup .leaflet-popup-tip {
+  background: white;
+  box-shadow: none;
+}
+
+.sela-public-popup .leaflet-popup-close-button {
+  display: none;
+}
+
+.sela-public-billboard-popup .leaflet-popup-content-wrapper {
+  border-radius: 24px;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 22px 58px rgba(7, 21, 39, 0.22);
+}
+
+.sela-public-billboard-popup .leaflet-popup-content {
+  margin: 0;
+  width: 390px !important;
+}
+
+.sela-public-billboard-popup .leaflet-popup-tip-container {
+  margin-top: -1px;
+}
+
+.sela-public-billboard-popup .leaflet-popup-tip {
+  background: white;
+  box-shadow: none;
+}
+
+.sela-public-billboard-popup .leaflet-popup-close-button {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .sela-public-billboard-popup .leaflet-popup-content {
+    width: 310px !important;
+  }
+}
+
+/* Details page marker */
+
+.sela-details-map-marker {
+  display: flex;
+  height: 48px;
+  width: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  border: 3px solid #ffffff;
+  background: #f5a623;
+  box-shadow:
+    0 20px 48px rgba(245, 166, 35, 0.36),
+    0 0 0 8px rgba(245, 166, 35, 0.12);
+}
+
+.sela-details-map-marker::after {
+  content: "";
+  height: 12px;
+  width: 12px;
+  border-radius: 999px;
+  background: #122b4e;
+}
+
+/* Range slider */
+
+.sela-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #122b4e 0%,
+    #122b4e var(--range-progress, 100%),
+    rgba(18, 43, 78, 0.12) var(--range-progress, 100%),
+    rgba(18, 43, 78, 0.12) 100%
+  );
+  outline: none;
+}
+
+.sela-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #122b4e;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(18, 43, 78, 0.18);
+}
+
+.sela-range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #122b4e;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(18, 43, 78, 0.18);
+}
+
+/* Road route markers */
+
+.sela-road-route-marker {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 4px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 18px 35px rgba(7, 21, 39, 0.22);
+}
+
+.sela-road-route-marker--start {
+  background: #122b4e;
+  color: white;
+}
+
+.sela-road-route-marker--end {
+  background: #f5a623;
+  color: #071527;
+}
+
+.sela-road-preview-marker {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 3px solid #071527;
+  background: #f5a623;
+  color: #071527;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(7, 21, 39, 0.22);
+}
+
+/* Authentication accessibility and autofill */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #071527;
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.96) inset;
+  caret-color: #071527;
+  transition: background-color 9999s ease-out 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Compact SELA authentication pages */
+
+.sela-auth-frame {
+  min-height: calc(100dvh - 1.5rem);
+}
+
+@media (min-width: 1024px) {
+  .sela-auth-frame {
+    height: min(760px, calc(100dvh - 2rem));
+    min-height: 600px;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .sela-auth-frame {
+    height: calc(100dvh - 1rem);
+    min-height: 560px;
+  }
+}
